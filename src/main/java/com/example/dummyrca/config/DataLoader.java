@@ -17,16 +17,16 @@ public class DataLoader {
     @Bean
     CommandLineRunner seed(PaymentService paymentService) {
         return args -> {
-            log.info("Seeding sample payments");
+            log.info("Seeding sample payments (local only, gateway NOT called)");
             PaymentRequest r1 = new PaymentRequest();
             r1.setAmount(new BigDecimal("12.34"));
             r1.setCurrency("USD");
-            paymentService.createPayment(r1);
+            paymentService.createPaymentLocally(r1);
 
             PaymentRequest r2 = new PaymentRequest();
             r2.setAmount(new BigDecimal("99.99"));
             r2.setCurrency("EUR");
-            paymentService.createPayment(r2);
+            paymentService.createPaymentLocally(r2);
         };
     }
 }
